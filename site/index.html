@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第4回 九州高専ハッカソン</title>
+<meta name="description" content="開発がはじめての高専生のためのハッカソン。2027年3月10日（水）〜11日（木）、中小企業大学校 九州校（福岡市）で開催します。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2443F2;
+  --blue-deep:#1A2FB8;
+  --yellow:#FFE03A;
+  --ink:#141A3C;
+  --white:#FFFFFF;
+  --sky:#EAF0FF;
+  --pop:"Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
+  --sans:"Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --measure:36em;
+  --line:3px solid var(--ink);
+  --shadow:6px 6px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--white);font-family:var(--sans);font-weight:500;font-size:1rem;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.ph{display:inline-block}
+
+/* ===== 写真ステッカー：images/ に同名ファイルを置くと表示、無ければ説明が出る ===== */
+.photo{position:relative;margin:0;background:var(--sky);border:8px solid var(--white);outline:3px solid var(--ink);box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center;text-align:center}
+.photo .ph-label{padding:14px;font-size:.85rem;line-height:1.6;color:var(--blue-deep);overflow-wrap:anywhere}
+.photo .ph-label b{display:block;color:var(--ink);font-size:.98rem}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tilt-l{transform:rotate(-2.5deg)}.tilt-r{transform:rotate(2deg)}.tilt-s{transform:rotate(-1deg)}
+.r-wide{aspect-ratio:16/10}.r-photo{aspect-ratio:4/3}.r-sq{aspect-ratio:1/1}
+
+/* ===== header ===== */
+.top{position:absolute;inset:0 0 auto 0;z-index:5}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.logo{font-family:var(--pop);color:var(--white);text-decoration:none;font-size:1.05rem}
+.top nav{display:flex;gap:6px}
+.top nav a{color:var(--white);text-decoration:none;font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:999px}
+.top nav a:hover{background:var(--white);color:var(--blue)}
+@media (max-width:860px){.top nav{display:none}}
+
+/* ===== hero ===== */
+.hero{position:relative;background:var(--blue);color:var(--white);overflow:hidden;padding:120px 0 0}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 2px,transparent 2.5px);background-size:28px 28px;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-bottom:110px}
+.badge{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--yellow);color:var(--ink);font-family:var(--pop);font-size:1.5rem;line-height:1;border:var(--line);transform:rotate(-12deg);margin-bottom:12px}
+.hero h1{font-family:var(--pop);font-weight:400;margin:0;font-size:clamp(2.6rem,7vw,5.6rem);line-height:1.08;letter-spacing:.01em;text-shadow:5px 5px 0 var(--ink)}
+.tagline{font-family:var(--pop);font-size:clamp(1.2rem,2.4vw,1.7rem);margin:22px 0 10px;color:var(--yellow)}
+.hero .lead{max-width:30em;margin:0 0 28px;font-size:1.02rem}
+.when{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--white);color:var(--ink);border:var(--line);padding:8px 14px;font-weight:900;box-shadow:4px 4px 0 var(--ink)}
+.hero .photo{transform:rotate(3deg)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;padding-bottom:90px}.hero .photo{max-width:520px}}
+
+/* 黄色の斜め帯 */
+.band{position:relative;z-index:2;color:var(--ink);background:var(--yellow);border-top:var(--line);border-bottom:var(--line);transform:rotate(-2.5deg);margin:-56px -40px 36px;padding:14px 0;overflow:hidden;white-space:nowrap}
+.band-track{display:inline-flex;gap:40px;font-family:var(--pop);font-size:clamp(1.1rem,2.2vw,1.5rem);animation:slide 28s linear infinite;padding-left:40px}
+.band-track span::after{content:"★";margin-left:40px;color:var(--blue)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.band-track{animation:none}html{scroll-behavior:auto}}
+
+/* ===== sections ===== */
+section.sec{padding:84px 0}
+@media (max-width:600px){section.sec{padding:60px 0}}
+.sec.sky{background:var(--sky)}
+.sec h2{font-family:var(--pop);font-weight:400;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.2;margin:0 0 36px}
+.sec p{max-width:var(--measure);margin:0 0 1em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.two > *{min-width:0}
+@media (max-width:860px){.two{grid-template-columns:1fr;gap:40px}}
+.money{background:var(--yellow);border:var(--line);padding:12px 16px;font-size:.95rem}
+.theme{display:inline-block;background:var(--ink);color:var(--yellow);font-family:var(--pop);padding:10px 16px;font-size:clamp(1.05rem,2vw,1.35rem);margin:4px 0 20px;transform:rotate(-1deg)}
+
+/* しくみ */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.card{background:var(--white);border:var(--line);box-shadow:var(--shadow);padding:24px 22px}
+.card .photo{margin:-18px -6px 20px;box-shadow:none}
+.card:nth-child(1) .photo{transform:rotate(-3deg)}
+.card:nth-child(2) .photo{transform:rotate(2deg)}
+.card:nth-child(3) .photo{transform:rotate(-1.5deg)}
+.card h3{font-family:var(--pop);font-weight:400;font-size:1.3rem;margin:0 0 8px;line-height:1.35}
+.card p{margin:0;font-size:.97rem}
+@media (max-width:860px){.cards{grid-template-columns:1fr;gap:40px}}
+@media (max-width:860px){.cards{gap:20px}}
+
+/* 第3回の様子 */
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px}
+.num{background:var(--yellow);border:var(--line);box-shadow:var(--shadow);padding:20px 22px}
+.num b{display:block;font-family:var(--pop);font-weight:400;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.05}
+.num span{font-weight:700}
+@media (max-width:720px){.numbers{grid-template-columns:repeat(3,1fr);gap:10px}.num{padding:12px 10px}.num b{font-size:1.9rem}.num span{font-size:.75rem;line-height:1.4;display:block}}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 24px}
+.gallery .photo:nth-child(1){grid-column:span 4;grid-row:span 2;aspect-ratio:auto}
+.gallery .photo:nth-child(n+2){grid-column:span 2}
+.gallery .photo:nth-child(2){transform:rotate(3deg)}
+.gallery .photo:nth-child(3){transform:rotate(-2deg)}
+
+.tag{position:absolute;left:10px;bottom:10px;z-index:1;background:var(--ink);color:var(--white);font-weight:700;font-size:.8rem;padding:2px 10px}
+@media (max-width:720px){.gallery{grid-template-columns:1fr 1fr;gap:20px}.gallery .photo:nth-child(1){grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}.gallery .photo:nth-child(n+2){grid-column:auto;aspect-ratio:4/3}}
+
+/* 流れ */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.steps li{background:var(--white);border:var(--line);box-shadow:var(--shadow);padding:20px 18px 22px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blue);color:var(--white);font-family:var(--pop);font-size:1.3rem;margin-bottom:12px;border:var(--line)}
+.steps li:last-child{background:var(--yellow)}
+.steps b{display:block;font-family:var(--pop);font-weight:400;font-size:1.25rem;margin-bottom:4px}
+.steps span{font-size:.95rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr;gap:14px}.steps li{padding:14px}.steps li::before{width:38px;height:38px;font-size:1rem;margin-bottom:8px}.steps b{font-size:1.05rem}.steps span{font-size:.85rem;line-height:1.6;display:block}}
+
+.days{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px}
+.day{background:var(--white);border:var(--line);box-shadow:var(--shadow)}
+.day h3{margin:0;padding:12px 20px;background:var(--ink);color:var(--white);font-family:var(--pop);font-weight:400;font-size:1.15rem}
+.day ol{list-style:none;margin:0;padding:12px 20px 18px}
+.day li{display:grid;grid-template-columns:4.5em 1fr;gap:12px;padding:8px 0;border-bottom:2px dashed var(--sky);font-weight:700}
+.day li:last-child{border-bottom:none}
+.day time{color:var(--blue);font-variant-numeric:tabular-nums}
+.note{font-size:.88rem;margin-top:26px}
+@media (max-width:720px){.days{grid-template-columns:1fr}}
+
+/* 費用 */
+.costs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cost{border:var(--line);box-shadow:var(--shadow);padding:26px 26px 24px;background:var(--white)}
+.cost:first-child{background:var(--yellow)}
+.cost b{display:block;font-family:var(--pop);font-weight:400;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.2;margin-bottom:8px}
+@media (max-width:720px){.costs{grid-template-columns:1fr}}
+
+/* 協賛 */
+.sponsor{background:var(--blue);color:var(--white)}
+.sponsor h2{text-shadow:4px 4px 0 var(--ink)}
+.sponsor ul{list-style:none;margin:0 0 1.2em;padding:0;max-width:var(--measure)}
+.sponsor li{position:relative;padding-left:1.6em;margin-bottom:.5em;font-weight:700}
+.sponsor li::before{content:"★";position:absolute;left:0;color:var(--yellow)}
+.logos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+.logos .photo{aspect-ratio:3/2;border-width:6px;box-shadow:4px 4px 0 var(--ink)}
+.logos img{object-fit:contain;padding:10px;background:var(--white)}
+@media (max-width:720px){.logos{grid-template-columns:1fr 1fr}}
+
+/* 問い合わせ */
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ask > div{border:var(--line);box-shadow:var(--shadow);padding:28px 26px;background:var(--white)}
+.ask h3{font-family:var(--pop);font-weight:400;font-size:1.35rem;margin:0 0 8px}
+.ask p{margin:0 0 18px}
+.btn{display:inline-block;padding:13px 22px;background:var(--yellow);color:var(--ink);border:var(--line);box-shadow:4px 4px 0 var(--ink);font-weight:900;text-decoration:none}
+a.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.is-wait{background:var(--sky);border-style:dashed;box-shadow:none}
+@media (max-width:720px){.ask{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:var(--white);padding:44px 0 56px;font-size:.92rem}
+footer .logo{display:block;margin-bottom:14px}
+footer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin:0}
+footer dt{font-weight:900}
+footer dd{margin:0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">九州高専ハッカソン</a>
+    <nav aria-label="ページ内リンク">
+      <a href="#about">ハッカソンについて</a>
+      <a href="#record">第3回の様子</a>
+      <a href="#flow">スケジュール</a>
+      <a href="#sponsor">協賛企業の皆さまへ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge" aria-hidden="true">第4回</span>
+        <h1 id="hero-title"><span class="ph">九州高専</span><br><span class="ph">ハッカソン</span></h1>
+        <p class="tagline">はじめてでも、つくれる。</p>
+        <p class="lead">プログラミングもチーム開発も、はじめてで大丈夫。九州の高専生が学校や学年をこえてチームを組み、1か月の準備と1泊2日の開発合宿で、自分たちのアプリを作り上げます。</p>
+        <div class="when">
+          <span class="chip">2027.3.10（水）〜11（木）</span>
+          <span class="chip">中小企業大学校 九州校（福岡市）</span>
+        </div>
+      </div>
+      <figure class="photo r-wide"><span class="ph-label"><b>第3回の集合写真</b>みんなが笑っている1枚<br>images/hero.jpg</span><img src="images/hero.jpg" alt="第3回九州高専ハッカソンの集合写真" onerror="this.remove()"></figure>
+    </div>
+    <div class="band" aria-label="初心者歓迎、宿泊費無料、メンターつき、参加者募集は12月中に開始予定">
+      <div class="band-track" aria-hidden="true">
+        <span>初心者歓迎</span><span>宿泊費無料</span><span>メンターつき</span><span>参加者募集は12月中に開始予定</span>
+        <span>初心者歓迎</span><span>宿泊費無料</span><span>メンターつき</span><span>参加者募集は12月中に開始予定</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="about-title">
+    <div class="wrap two">
+      <div>
+        <h2 id="about-title"><span class="ph">はじめての一歩を、</span><span class="ph">ここで。</span></h2>
+        <p>九州高専ハッカソンは、高専生が学校や学年をこえて交流し、チームで開発に挑戦するイベントです。参加者の多くは1〜3年生で、ハッカソンもチーム開発も初めてという人がたくさんいます。</p>
+        <p>今回のテーマはこれ。</p>
+        <p class="theme">高専生活で「あったらいい」をカタチに</p>
+        <p>教育、生活、地域、AI、IoT、エンタメなど、身の回りの困りごとから自由にアイデアを出してください。学年で参加を制限することはありません。</p>
+        <p class="money"><b>宿泊費は無料</b>、<b>交通費も補助</b>します（佐世保・久留米・有明・北九州高専の最寄駅から博多までは実費、そのほかは上限5,000円）。</p>
+      </div>
+      <figure class="photo r-photo tilt-r"><span class="ph-label"><b>チームで開発している様子</b>PCを囲んで話しているところ<br>images/about.jpg</span><img src="images/about.jpg" alt="チームで開発している参加者" onerror="this.remove()"></figure>
+    </div>
+  </section>
+
+  <section class="sec sky" aria-labelledby="support-title">
+    <div class="wrap">
+      <h2 id="support-title"><span class="ph">初めてでも</span><span class="ph">作りきれるしくみ</span></h2>
+      <div class="cards">
+        <div class="card">
+          <h3>メンターがそばにいる</h3>
+          <p>開発経験のある先輩や企業のエンジニアがメンターとしてつきます。答えを教えるのではなく、環境構築やエラーの解決、アイデア整理を一緒に考えます。</p>
+        </div>
+        <div class="card">
+          <h3>1か月前からチームで準備</h3>
+          <p>チームは開催の約1か月前に発表します。オンラインで顔合わせ、役割分担、アイデア決めを済ませておくので、当日は作ることに集中できます。</p>
+        </div>
+        <div class="card">
+          <h3>自分の手でコードを書く</h3>
+          <p>GitHubを使ったチーム開発で、実際にプログラムを書く経験を大切にしています。完成度よりも、挑戦した過程を評価します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="record" aria-labelledby="record-title">
+    <div class="wrap">
+      <h2 id="record-title">第3回の様子</h2>
+      <div class="numbers">
+        <div class="num"><b>24名</b><span>参加した高専生</span></div>
+        <div class="num"><b>4校</b><span>九州・四国から参加した高専</span></div>
+        <div class="num"><b>5社</b><span>ご協賛いただいた企業</span></div>
+      </div>
+      <div class="gallery">
+        <figure class="photo"><span class="ph-label"><b>成果発表</b>いちばん見せたい1枚<br>images/gallery-1.jpg</span><img src="images/gallery-1.jpg" alt="成果発表の様子" onerror="this.remove()"><span class="tag">成果発表</span></figure>
+        <figure class="photo r-photo"><span class="ph-label"><b>開発中</b>images/gallery-2.jpg</span><img src="images/gallery-2.jpg" alt="開発中の様子" onerror="this.remove()"><span class="tag">開発</span></figure>
+        <figure class="photo r-photo"><span class="ph-label"><b>メンタリング</b>images/gallery-3.jpg</span><img src="images/gallery-3.jpg" alt="メンタリングの様子" onerror="this.remove()"><span class="tag">メンタリング</span></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sky" id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <h2 id="flow-title">スケジュール</h2>
+      <ol class="steps">
+        <li><b>12月</b><span>参加者募集スタート。申込方法はこのサイトでお知らせします。</span></li>
+        <li><b>1月</b><span>申込締切のあと、チームを発表。Discordで顔合わせが始まります。</span></li>
+        <li><b>2月</b><span>オンラインでキックオフ。メンターと相談しながら事前開発を進めます。</span></li>
+        <li><b>3月10日〜11日</b><span>会場に集まって開発合宿。2日目に成果を発表します。</span></li>
+      </ol>
+      <p class="note">当日の詳しいタイムテーブルは、決まり次第このサイトでお知らせします。</p>
+    </div>
+  </section>
+
+  <section class="sec sponsor" id="sponsor" aria-labelledby="sponsor-title">
+    <div class="wrap two" style="align-items:start">
+      <div>
+        <h2 id="sponsor-title"><span class="ph">協賛企業の</span><span class="ph">皆さまへ</span></h2>
+        <p>本イベントは、企業の皆さまからのご協賛を主な財源として、参加学生の宿泊費・交通費を補助しています。お金の理由で参加をあきらめる学生を出さないために、ご支援をお願いしております。</p>
+        <ul>
+          <li>就職を考える前の段階の高専生と、早くから接点を持てます</li>
+          <li>社員の方にメンターとして学生の開発を支えていただけます</li>
+          <li>九州の高専生の育成と、地域の技術者の裾野づくりにつながります</li>
+        </ul>
+        <!-- TODO: 運営用メールアドレスが決まったら <a class="btn" href="mailto:アドレス">協賛について問い合わせる</a> に差し替える -->
+        <span class="btn is-wait">お問い合わせ先（準備中）</span>
+      </div>
+      <div>
+        <p style="font-weight:700">ご協賛いただいている企業</p>
+        <div class="logos" aria-label="協賛企業">
+          <figure class="photo"><span class="ph-label">ロゴ<br>images/logo-1.png</span><img src="images/logo-1.png" alt="" onerror="this.remove()"></figure>
+          <figure class="photo"><span class="ph-label">ロゴ<br>images/logo-2.png</span><img src="images/logo-2.png" alt="" onerror="this.remove()"></figure>
+          <figure class="photo"><span class="ph-label">ロゴ<br>images/logo-3.png</span><img src="images/logo-3.png" alt="" onerror="this.remove()"></figure>
+          <figure class="photo"><span class="ph-label">ロゴ<br>images/logo-4.png</span><img src="images/logo-4.png" alt="" onerror="this.remove()"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">九州高専ハッカソン</span>
+    <dl>
+      <dt>主催</dt><dd>九州高専ハッカソン運営</dd>
+      <dt>共催</dt><dd>独立行政法人 中小企業基盤整備機構</dd>
+    </dl>
+  </div>
+</footer>
+</body>
+</html>
