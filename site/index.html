@@ -25,73 +25,102 @@
   --shadow-sm:4px 4px 0 var(--ink);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:var(--white);font-family:var(--sans);font-weight:500;line-height:1.85;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color:var(--ink);background:var(--white);font-family:var(--sans);font-weight:500;line-height:1.85;font-size:1.125rem;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
 h1,h2,h3{font-family:var(--pop);font-weight:400}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.wrap.wide{max-width:1440px;padding-inline:clamp(24px,4vw,64px)}
 .ph{display:inline-block}
+/* 日本語の改行：文節の切れ目で折り返し（Chrome/Edge）、最後の行に1〜2文字だけ残るのを防ぐ */
+p,li,dd,span,b{word-break:auto-phrase;text-wrap:pretty}
+h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
 .box{background:var(--white);border:var(--line);box-shadow:var(--shadow)}
 
 /* ===== 写真ステッカー：images/ に同名ファイルを置くと表示、無ければ説明が出る ===== */
 .photo{position:relative;margin:0;background:var(--sky);border:8px solid var(--white);outline:3px solid var(--ink);box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center;text-align:center}
-.photo .ph-label{padding:14px;font-size:.85rem;line-height:1.6;color:var(--blue-deep);overflow-wrap:anywhere}
-.photo .ph-label b{display:block;color:var(--ink);font-size:.98rem}
+.photo .ph-label{padding:14px;font-size:.9rem;line-height:1.6;color:var(--blue-deep);overflow-wrap:anywhere}
+.photo .ph-label b{display:block;color:var(--ink);font-size:1.05rem}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .r-wide{aspect-ratio:16/10}.r-photo{aspect-ratio:4/3}
-.tag{position:absolute;left:10px;bottom:10px;z-index:1;background:var(--ink);color:var(--white);font-weight:700;font-size:.8rem;padding:2px 10px}
+.tag{position:absolute;left:10px;bottom:10px;z-index:1;background:var(--ink);color:var(--white);font-weight:700;font-size:.9rem;padding:3px 12px}
 
 /* ===== header ===== */
-.top{position:absolute;inset:0 0 auto;z-index:5}
-.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-top:18px;padding-bottom:18px}
-.logo{font-family:var(--pop);color:var(--white);text-decoration:none;font-size:1.05rem}
+.top{position:fixed;inset:0 0 auto;z-index:10;background:var(--blue);border-bottom:var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-top:14px;padding-bottom:14px}
+.logo{font-family:var(--pop);color:var(--white);text-decoration:none;font-size:1.2rem}
 .top nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.top nav a{flex:none;color:var(--white);text-decoration:none;font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:999px;transition:background .15s,color .15s}
+.top nav a{flex:none;color:var(--white);text-decoration:none;font-weight:700;font-size:1rem;padding:6px 14px;border-radius:999px;transition:background .15s,color .15s}
 .top nav a:hover{background:var(--white);color:var(--blue)}
 
 /* ===== hero ===== */
-.hero{position:relative;background:var(--blue);color:var(--white);overflow:hidden;padding-top:120px}
+.hero{position:relative;background:var(--blue);color:var(--white);overflow:hidden;padding-top:128px}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 2px,transparent 2.5px);background-size:28px 28px;pointer-events:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-bottom:110px}
-.badge{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--yellow);color:var(--ink);font-family:var(--pop);font-size:1.5rem;line-height:1;border:var(--line);transform:rotate(-12deg);margin-bottom:12px}
-.hero h1{margin:0;font-size:clamp(2.6rem,7vw,5.6rem);line-height:1.08;letter-spacing:.01em;text-shadow:5px 5px 0 var(--ink)}
-.tagline{font-family:var(--pop);font-size:clamp(1.2rem,2.4vw,1.7rem);margin:22px 0 10px;color:var(--yellow)}
-.lead{max-width:30em;margin:0 0 28px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,4vw,64px);align-items:center;padding-bottom:120px}
+.badge{display:inline-grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--yellow);color:var(--ink);font-family:var(--pop);font-size:1.75rem;line-height:1;border:var(--line);transform:rotate(-12deg);margin-bottom:12px}
+.hero h1 .ph{white-space:nowrap}
+.hero h1{margin:0;font-size:clamp(3.2rem,7.2vw,7.2rem);line-height:1.08;letter-spacing:.01em;text-shadow:5px 5px 0 var(--ink)}
+.tagline{font-family:var(--pop);font-size:clamp(1.4rem,2.8vw,2.1rem);margin:24px 0 12px;color:var(--yellow)}
+.lead{max-width:30em;margin:0 0 32px;font-size:1.15rem}
 .when{display:flex;flex-wrap:wrap;gap:12px}
-.chip{background:var(--white);color:var(--ink);border:var(--line);padding:8px 14px;font-weight:900;box-shadow:var(--shadow-sm)}
+.chip{background:var(--white);color:var(--ink);border:var(--line);padding:10px 18px;font-size:1.1rem;font-weight:900;box-shadow:var(--shadow-sm)}
 .hero .photo{transform:rotate(3deg)}
 
 /* 黄色の斜め帯 */
 .band{position:relative;z-index:2;background:var(--yellow);color:var(--ink);border-block:var(--line);transform:rotate(-2.5deg);margin:-56px -40px 36px;padding:14px 0;overflow:hidden;white-space:nowrap}
-.band-track{display:inline-flex;gap:40px;padding-left:40px;font-family:var(--pop);font-size:clamp(1.1rem,2.2vw,1.5rem);animation:slide 28s linear infinite}
-.band-track span::after{content:"★";margin-left:40px;color:var(--blue)}
+.band-track{display:flex;width:max-content;font-family:var(--pop);font-size:clamp(1.25rem,2.5vw,1.8rem);animation:slide 56s linear infinite}
+/* 2つの塊はまったく同じ幅にする（右の余白＝間隔）。1つ分ずらすと継ぎ目なくつながる */
+.band-group{display:flex;flex:none;gap:40px;padding-right:40px}
+.band-group span{flex:none;white-space:nowrap}
+.band-group span::after{content:"★";margin-left:40px;color:var(--blue)}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.band-track{animation:none}html{scroll-behavior:auto}}
 
 /* ===== sections ===== */
-.sec{padding:88px 0}
+.sec{padding:100px 0}
 .sec.sky{background:var(--sky)}
-.sec h2{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.2;margin:0 0 40px}
+.sec h2{font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.2;margin:0 0 48px}
 .sec p{max-width:var(--measure);margin:0 0 1em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .two > *{min-width:0}
 .two.top-align{align-items:start}
-.theme{display:inline-block;background:var(--ink);color:var(--yellow);font-family:var(--pop);padding:10px 16px;font-size:clamp(1.05rem,2vw,1.35rem);margin:4px 0 20px;transform:rotate(-1deg)}
-.money{background:var(--yellow);border:var(--line);padding:12px 16px;font-size:.95rem}
+.two.about{grid-template-columns:1fr 1.1fr}
+/* テーマ */
+.theme-box{position:relative;display:inline-block;max-width:100%;margin:24px 0 24px;padding:26px 22px 16px;background:var(--ink);transform:rotate(-1deg)}
+.sec .theme-label{position:absolute;top:-16px;left:-10px;margin:0;padding:2px 12px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);font-weight:900;font-size:.9rem;line-height:1.6;transform:rotate(-3deg)}
+.sec .theme{margin:0;color:var(--yellow);font-family:var(--pop);font-size:clamp(1.3rem,2.3vw,1.75rem);line-height:1.45}
+.theme-key{color:var(--white)}
+/* テーマ文：列の幅に合わせて文字を縮め、1行で表示。狭い画面（列幅420px未満）だけ区切りで折り返す */
+.two > div:has(> .theme-box){container-type:inline-size}
+.sec .theme{white-space:nowrap;font-size:min(1.75rem,calc((100cqi - 56px) / 20.5))}
+.sec .theme .ph{white-space:nowrap}
+@container (max-width:420px){
+  .sec .theme{white-space:normal;font-size:1.3rem}
+}
+.money{background:var(--yellow);border:var(--line);padding:14px 18px;font-size:1rem}
+.money-note{display:inline-block;margin-top:4px;font-size:.9rem}
 .about-photo{transform:rotate(2deg)}
+
+/* イラスト */
+.deco{display:block;height:auto;pointer-events:none}
+.deco-2{width:min(210px,50%);margin:64px 16px 0 auto}
 
 /* しくみ */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.card{padding:24px 22px}
-.card h3{font-size:1.3rem;line-height:1.35;margin:0 0 10px}
-.card p{margin:0;font-size:.97rem}
+.card{position:relative;padding:28px 26px;text-align:center}
+/* 右にはみ出しても横スクロールが出ないよう、このセクションだけ横を切る */
+.support{overflow-x:clip}
+.deco-1{position:absolute;z-index:2;right:-44px;bottom:-52px;width:clamp(130px,12vw,170px)}
+.card:has(.deco-1){padding-bottom:64px}
+.card h3{font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.35;margin:0 0 10px}
+.card p{margin:0}
 
 /* 第3回の様子 */
 .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:56px}
 .num{background:var(--yellow);padding:20px 22px}
-.num b{display:block;font-family:var(--pop);font-weight:400;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.05}
-.num span{display:block;font-weight:700}
+.num b{display:block;font-family:var(--pop);font-weight:400;font-size:clamp(2.8rem,6.4vw,4.8rem);line-height:1.05}
+.num span{display:block;font-weight:700;font-size:1.05rem}
 .gallery .ph-label{padding-bottom:44px}
 .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 24px}
 .gallery .photo:nth-child(1){grid-column:span 4;grid-row:span 2}
@@ -101,12 +130,12 @@ h1,h2,h3{font-family:var(--pop);font-weight:400}
 
 /* スケジュール */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
-.steps li{padding:20px 18px 22px}
+.steps li{padding:24px 22px 26px}
 .steps li:last-child{background:var(--yellow)}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blue);color:var(--white);font-family:var(--pop);font-size:1.3rem;margin-bottom:12px;border:var(--line)}
-.steps b{display:block;font-family:var(--pop);font-weight:400;font-size:1.25rem;margin-bottom:4px}
-.steps span{display:block;font-size:.95rem}
-.sec .note{font-size:.88rem;margin-top:28px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--blue);color:var(--white);font-family:var(--pop);font-size:1.45rem;margin-bottom:12px;border:var(--line)}
+.steps b{display:block;font-family:var(--pop);font-weight:400;font-size:1.45rem;margin-bottom:6px}
+.steps span{display:block;font-size:1rem}
+.sec .note{font-size:.95rem;margin-top:28px}
 
 /* 協賛 */
 .sponsor{background:var(--blue);color:var(--white)}
@@ -114,15 +143,34 @@ h1,h2,h3{font-family:var(--pop);font-weight:400}
 .sponsor ul{list-style:none;margin:0 0 1.6em;padding:0;max-width:var(--measure)}
 .sponsor li{position:relative;padding-left:1.6em;margin-bottom:.5em;font-weight:700}
 .sponsor li::before{content:"★";position:absolute;left:0;color:var(--yellow)}
-.logos-title{font-weight:700}
-.logos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.logos .photo{aspect-ratio:3/2;border-width:6px;box-shadow:var(--shadow-sm)}
-.logos img{object-fit:contain;padding:10px;background:var(--white)}
-.btn{display:inline-block;padding:13px 22px;background:var(--yellow);color:var(--ink);border:var(--line);box-shadow:var(--shadow-sm);font-weight:900;text-decoration:none}
+.recruit{background:var(--yellow);color:var(--ink);padding:30px 28px 32px;transform:rotate(2deg);margin-top:8px;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.recruit:hover{transform:rotate(-1deg) translate(-4px,-6px);box-shadow:12px 14px 0 var(--ink)}
+.recruit h3{margin:0 0 10px;font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.4}
+.recruit p{margin:0;font-size:1rem}
+.btn{display:inline-block;padding:15px 26px;font-size:1.05rem;background:var(--yellow);color:var(--ink);border:var(--line);box-shadow:var(--shadow-sm);font-weight:900;text-decoration:none}
 a.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.sponsor .mail{margin:12px 0 0;font-size:.95rem;font-weight:700;letter-spacing:.02em}
+/* 参加申込ボタン */
+.entry{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:40px}
+.btn-entry{position:relative;display:inline-flex;align-items:center;gap:18px;overflow:visible;font-family:var(--pop);font-weight:400;font-size:clamp(1.4rem,2.4vw,1.85rem);line-height:1.2;padding:22px 26px 22px 40px;border-width:4px;box-shadow:8px 8px 0 var(--ink);animation:entry-bob 2.6s ease-in-out infinite}
+.btn-entry::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;animation:entry-shine 3.2s ease-in-out infinite;pointer-events:none}
+.entry-arrow{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--yellow);transition:transform .2s}
+.entry-arrow svg{display:block;width:46%;height:46%}
+.entry-sticker{position:absolute;top:-30px;right:-30px;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--white);border:3px solid var(--ink);font-family:var(--sans);font-weight:900;font-size:.8rem;line-height:1.25;text-align:center;transform:rotate(14deg);box-shadow:var(--shadow-sm)}
+.btn-entry:hover .entry-arrow{transform:translateX(5px)}
+a.btn-entry:hover{transform:translate(4px,4px);box-shadow:4px 4px 0 var(--ink);animation:none}
+span.btn-entry{cursor:default}
+.entry-note{font-weight:700;font-size:1rem}
+@keyframes entry-bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes entry-shine{0%,55%{background-position:150% 0}100%{background-position:-50% 0}}
+.btn-contact{display:inline-flex;align-items:center;gap:14px;font-size:clamp(1.15rem,1.8vw,1.35rem);padding:18px 22px 18px 34px;box-shadow:var(--shadow)}
+.btn-arrow{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--yellow);transition:transform .2s}
+.btn-arrow svg{display:block;width:50%;height:50%}
+a.btn-contact:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+a.btn-contact:hover .btn-arrow{transform:translateX(4px)}
 .btn.is-wait{background:var(--sky);border-style:dashed;box-shadow:none}
 
-footer{background:var(--ink);color:var(--white);padding:44px 0 56px;font-size:.92rem}
+footer{background:var(--ink);color:var(--white);padding:48px 0 60px;font-size:1rem}
 footer .logo{display:block;margin-bottom:14px}
 footer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin:0}
 footer dt{font-weight:900}
@@ -132,8 +180,8 @@ footer dd{margin:0}
 @media (max-width:860px){
   .hero{padding-top:128px}
   .hero-grid{grid-template-columns:1fr;padding-bottom:90px}
-  .hero .photo{max-width:520px}
-  .two{grid-template-columns:1fr;gap:40px}
+  .hero .photo{max-width:640px}
+  .two,.two.about{grid-template-columns:1fr;gap:40px}
   .cards{grid-template-columns:1fr;gap:20px}
   .steps{grid-template-columns:1fr 1fr;gap:14px}
   .steps li{padding:14px}
@@ -146,23 +194,61 @@ footer dd{margin:0}
 }
 /* ===== スマホ ===== */
 @media (max-width:600px){
-  .wrap{padding:0 16px}
-  .top .wrap{padding-top:14px;padding-bottom:14px}
+  body{font-size:1.0625rem}
+  .wrap,.wrap.wide{padding-inline:16px}
+  .top .wrap{padding-top:10px;padding-bottom:10px;gap:4px 16px}
   .top nav{margin:0 -16px;padding:0 10px;width:calc(100% + 32px)}
-  .top nav a{font-size:.82rem;padding:4px 10px}
-  .hero{padding-top:112px}
+  .top nav a{font-size:.9rem;padding:4px 10px}
+  html{scroll-padding-top:110px}
+  .hero{padding-top:136px}
+  .lead{font-size:1.05rem}
+  .chip{font-size:1rem}
   .sec{padding:64px 0}
   .sec h2{margin-bottom:28px}
   .numbers{gap:10px;margin-bottom:40px}
   .num{padding:12px 10px}
   .num b{font-size:1.9rem}
   .num span{font-size:.75rem;line-height:1.4}
+  .deco-1{right:-16px;bottom:-36px;width:110px}
+  .deco-2{width:160px;margin:36px 8px 0 auto}
+  .entry{margin-top:44px}
+  .btn-entry{font-size:1.3rem;padding:18px 20px 18px 28px;gap:14px}
+  .entry-arrow{width:42px;height:42px}
+  .entry-sticker{top:-34px;right:-10px;width:62px;height:62px;font-size:.72rem}
+}
+
+/* ===== 動き =====
+   JSが動くときだけ html に .js が付く。JSが無い環境ではすべて最初から表示される。 */
+.js .reveal{opacity:0;translate:0 36px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.is-in{opacity:1;translate:0 0}
+.js .reveal-pop{scale:.85}
+.js .reveal-pop.is-in{scale:1;transition-property:opacity,translate,scale;transition-timing-function:ease,cubic-bezier(.2,.8,.2,1),cubic-bezier(.34,1.56,.64,1)}
+/* 最初の表示：上から順にふわっと出る */
+.js .hero-grid > div > *{animation:hero-in .8s cubic-bezier(.2,.8,.2,1) both}
+.js .hero-grid > div > :nth-child(2){animation-delay:.08s}
+.js .hero-grid > div > :nth-child(3){animation-delay:.16s}
+.js .hero-grid > div > :nth-child(4){animation-delay:.24s}
+.js .hero-grid > div > :nth-child(5){animation-delay:.32s}
+.js .hero-grid > div > :nth-child(6){animation-delay:.4s}
+.js .hero .photo{animation:hero-photo .9s .2s cubic-bezier(.34,1.56,.64,1) both}
+.js .badge{animation:badge-in .7s .1s cubic-bezier(.34,1.56,.64,1) both,badge-wiggle 4s 1.2s ease-in-out infinite}
+@keyframes hero-in{from{opacity:0;translate:0 24px}}
+@keyframes hero-photo{from{opacity:0;scale:.8;rotate:-6deg}}
+@keyframes badge-in{from{opacity:0;scale:0}}
+@keyframes badge-wiggle{0%,86%,100%{rotate:0deg}90%{rotate:8deg}94%{rotate:-6deg}}
+/* 写真・カードは触ると少し動く */
+.photo,.card,.steps li,.num{transition:rotate .25s,scale .25s}
+.gallery .photo:hover,.about-photo:hover,.hero .photo:hover{rotate:-2deg;scale:1.02}
+.card:hover,.steps li:hover,.num:hover{rotate:-1deg}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal,.js .reveal-pop{opacity:1;translate:none;scale:none;transition:none}
+  .js .hero-grid > div > *,.js .hero .photo,.js .badge,.btn-entry,.btn-entry::after{animation:none}
 }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="wrap">
+  <div class="wrap wide">
     <a class="logo" href="#">九州高専ハッカソン</a>
     <nav aria-label="ページ内リンク">
       <a href="#about">ハッカソンについて</a>
@@ -175,7 +261,7 @@ footer dd{margin:0}
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
+    <div class="wrap wide hero-grid">
       <div>
         <span class="badge" aria-hidden="true">第4回</span>
         <h1 id="hero-title"><span class="ph">九州高専</span><br><span class="ph">ハッカソン</span></h1>
@@ -185,46 +271,54 @@ footer dd{margin:0}
           <span class="chip">2027.3.10（水）〜11（木）</span>
           <span class="chip">中小企業大学校 九州校（福岡市）</span>
         </div>
+        <div class="entry">
+          <!-- 申込フォーム（entry.html）は今は見た目だけ。受付が始まったら entry-sticker と entry-note を消す -->
+          <a class="btn btn-entry" href="entry.html"><span class="entry-label">参加を申し込む</span><span class="entry-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="entry-sticker">12月<br>受付開始</span></a>
+          <span class="entry-note">受付は12月中に開始予定です</span>
+        </div>
       </div>
       <figure class="photo r-wide"><span class="ph-label"><b>第3回の集合写真</b>みんなが笑っている1枚<br>images/hero.jpg</span><img src="images/hero.jpg" alt="第3回九州高専ハッカソンの集合写真" onerror="this.remove()"></figure>
     </div>
     <div class="band" aria-label="初心者歓迎、宿泊費無料、メンターつき、参加者募集は12月中に開始予定">
       <div class="band-track" aria-hidden="true">
-        <span>初心者歓迎</span><span>宿泊費無料</span><span>メンターつき</span><span>参加者募集は12月中に開始予定</span>
-        <span>初心者歓迎</span><span>宿泊費無料</span><span>メンターつき</span><span>参加者募集は12月中に開始予定</span>
+        <div class="band-group"><span>初心者歓迎</span><span>宿泊費無料</span><span>メンターつき</span><span>参加者募集は12月中に開始予定</span><span>初心者歓迎</span><span>宿泊費無料</span><span>メンターつき</span><span>参加者募集は12月中に開始予定</span></div>
+        <div class="band-group"><span>初心者歓迎</span><span>宿泊費無料</span><span>メンターつき</span><span>参加者募集は12月中に開始予定</span><span>初心者歓迎</span><span>宿泊費無料</span><span>メンターつき</span><span>参加者募集は12月中に開始予定</span></div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="about" aria-labelledby="about-title">
-    <div class="wrap two">
+    <div class="wrap two about">
       <div>
         <h2 id="about-title"><span class="ph">はじめての一歩を、</span><span class="ph">ここで。</span></h2>
         <p>九州高専ハッカソンは、高専生が学校や学年をこえて交流し、チームで開発に挑戦するイベントです。参加者の多くは1〜3年生で、ハッカソンもチーム開発も初めてという人がたくさんいます。</p>
-        <p>今回のテーマはこれ。</p>
-        <p class="theme">高専生活で「あったらいい」をカタチに</p>
+        <div class="theme-box">
+          <p class="theme-label">今回のテーマはこれ！</p>
+          <p class="theme"><span class="ph">高専生活で</span> <span class="ph theme-key">「あったらいい」</span> <span class="ph">をカタチに</span></p>
+        </div>
         <p>教育、生活、地域、AI、IoT、エンタメなど、身の回りの困りごとから自由にアイデアを出してください。学年で参加を制限することはありません。</p>
-        <p class="money"><b>宿泊費は無料</b>、<b>交通費も補助</b>します（佐世保・久留米・有明・北九州高専の最寄駅から博多までは実費、そのほかは上限5,000円）。</p>
+        <p class="money"><b>宿泊費は無料</b>、<b>交通費も補助</b>します<br><span class="money-note">（佐世保・久留米・有明・北九州高専の最寄駅から博多までは実費、そのほかは上限5,000円）</span></p>
       </div>
       <figure class="photo r-photo about-photo"><span class="ph-label"><b>チームで開発している様子</b>PCを囲んで話しているところ<br>images/about.jpg</span><img src="images/about.jpg" alt="チームで開発している参加者" onerror="this.remove()"></figure>
     </div>
   </section>
 
-  <section class="sec sky" aria-labelledby="support-title">
+  <section class="sec sky support" aria-labelledby="support-title">
     <div class="wrap">
       <h2 id="support-title"><span class="ph">初めてでも</span><span class="ph">作りきれるしくみ</span></h2>
       <div class="cards">
         <div class="card box">
-          <h3>メンターがそばにいる</h3>
+          <h3><span class="ph">メンターが</span><span class="ph">そばにいる</span></h3>
           <p>開発経験のある先輩や企業のエンジニアがメンターとしてつきます。答えを教えるのではなく、環境構築やエラーの解決、アイデア整理を一緒に考えます。</p>
         </div>
         <div class="card box">
-          <h3>1か月前からチームで準備</h3>
+          <h3><span class="ph">1か月前から</span><span class="ph">チームで準備</span></h3>
           <p>チームは開催の約1か月前に発表します。オンラインで顔合わせ、役割分担、アイデア決めを済ませておくので、当日は作ることに集中できます。</p>
         </div>
         <div class="card box">
-          <h3>自分の手でコードを書く</h3>
+          <h3><span class="ph">自分の手で</span><span class="ph">コードを書く</span></h3>
           <p>GitHubを使ったチーム開発で、実際にプログラムを書く経験を大切にしています。完成度よりも、挑戦した過程を評価します。</p>
+          <img class="deco deco-1" src="images/decoration-1.png" alt="" width="795" height="723" loading="lazy" onerror="this.remove()">
         </div>
       </div>
     </div>
@@ -241,7 +335,7 @@ footer dd{margin:0}
       <div class="gallery">
         <figure class="photo"><span class="ph-label"><b>成果発表</b>いちばん見せたい1枚<br>images/gallery-1.jpg</span><img src="images/gallery-1.jpg" alt="成果発表の様子" onerror="this.remove()"><span class="tag">成果発表</span></figure>
         <figure class="photo r-photo"><span class="ph-label"><b>開発中</b>images/gallery-2.jpg</span><img src="images/gallery-2.jpg" alt="開発中の様子" onerror="this.remove()"><span class="tag">開発</span></figure>
-        <figure class="photo r-photo"><span class="ph-label"><b>メンタリング</b>images/gallery-3.jpg</span><img src="images/gallery-3.jpg" alt="メンタリングの様子" onerror="this.remove()"><span class="tag">メンタリング</span></figure>
+        <figure class="photo r-photo"><span class="ph-label"><b>オープニング</b>images/gallery-3.jpg</span><img src="images/gallery-3.jpg" alt="オープニングの様子" onerror="this.remove()"><span class="tag">オープニング</span></figure>
       </div>
     </div>
   </section>
@@ -269,17 +363,16 @@ footer dd{margin:0}
           <li>社員の方にメンターとして学生の開発を支えていただけます</li>
           <li>九州の高専生の育成と、地域の技術者の裾野づくりにつながります</li>
         </ul>
-        <!-- TODO: 運営用メールアドレスが決まったら <a class="btn" href="mailto:アドレス">協賛について問い合わせる</a> に差し替える -->
-        <span class="btn is-wait">お問い合わせ先（準備中）</span>
+        <a class="btn btn-contact" href="contact.html">問い合わせる<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <p class="mail">hakkason4th@gmail.com</p>
       </div>
-      <div>
-        <p class="logos-title">ご協賛いただいている企業</p>
-        <div class="logos" aria-label="協賛企業">
-          <figure class="photo"><span class="ph-label">ロゴ<br>images/logo-1.png</span><img src="images/logo-1.png" alt="" onerror="this.remove()"></figure>
-          <figure class="photo"><span class="ph-label">ロゴ<br>images/logo-2.png</span><img src="images/logo-2.png" alt="" onerror="this.remove()"></figure>
-          <figure class="photo"><span class="ph-label">ロゴ<br>images/logo-3.png</span><img src="images/logo-3.png" alt="" onerror="this.remove()"></figure>
-          <figure class="photo"><span class="ph-label">ロゴ<br>images/logo-4.png</span><img src="images/logo-4.png" alt="" onerror="this.remove()"></figure>
+      <div class="recruit-col">
+        <div class="recruit box">
+          <h3><span class="ph">協賛企業を</span><span class="ph">募集しています</span></h3>
+          <p>ご協賛いただいた企業様は、このページでロゴとともにご紹介します。協賛プランは5万円から、賞品や開発ツールなどの現物でのご協賛も歓迎しています。</p>
+          <!-- 協賛企業が決まったら、ここにロゴを並べる -->
         </div>
+        <img class="deco deco-2" src="images/decoration-2.png" alt="" width="800" height="800" loading="lazy" onerror="this.remove()">
       </div>
     </div>
   </section>
@@ -295,5 +388,58 @@ footer dd{margin:0}
     </dl>
   </div>
 </footer>
+<script>
+// 動き：画面に入った要素に .is-in を付けるだけ（動きそのものはCSS）
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+
+  // ふわっと出す要素。グループごとに少しずつ遅らせる
+  var groups = [
+    ['.sec h2'], ['.sec .two > div:not(.recruit) > p', '.sec .two > div > ul', '.theme-box', '.money'],
+    ['.about-photo'], ['.cards > .card'], ['.numbers > *', 'pop'], ['.gallery > *'],
+    ['.steps > *'], ['.sec .note'], ['.recruit', 'pop'], ['.deco-2', 'pop']
+  ];
+  var targets = [];
+  groups.forEach(function (g) {
+    var pop = g[g.length - 1] === 'pop';
+    g.filter(function (x) { return x !== 'pop'; }).forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el, i) {
+        el.classList.add('reveal');
+        if (pop) el.classList.add('reveal-pop');
+        el.style.setProperty('--d', Math.min(i, 5) * 0.1 + 's');
+        targets.push(el);
+      });
+    });
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      setTimeout(function (el) { el.classList.remove('reveal', 'reveal-pop', 'is-in'); el.style.removeProperty('--d'); }, 1400, e.target);
+      if (e.target.classList.contains('num')) countUp(e.target.querySelector('b'));
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  targets.forEach(function (el) { io.observe(el); });
+
+  // 数字のカウントアップ（「24名」→ 0名から24名まで）
+  function countUp(el) {
+    if (!el || reduce) return;
+    var m = el.textContent.match(/^(\d+)(.*)$/);
+    if (!m) return;
+    var end = +m[1], unit = m[2], start = null, dur = 1000;
+    function step(t) {
+      if (start === null) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + unit;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+})();
+</script>
 </body>
 </html>
