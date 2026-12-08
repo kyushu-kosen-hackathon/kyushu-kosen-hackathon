@@ -1,15 +1,9 @@
-'use client';
-import { useEffect, useRef, useState } from 'react';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
-// 画像が無ければ消す（元の onerror="this.remove()" と同じ）。写真枠には代わりに説明が見える
+// public/ に画像が無ければ <img> を出さない（写真枠には代わりに説明が見える）。確認はビルド時なので、ブラウザで一瞬も崩れない
+// shortcut: ファイルはあるが表示できない画像（HEICを .jpg に改名など）は消せない。README の「写真の入れ方」で目視確認を案内している
 export default function Img(props: React.ComponentProps<'img'>) {
-  const ref = useRef<HTMLImageElement>(null);
-  const [gone, setGone] = useState(false);
-  // React が動き出す前に読み込みに失敗していた場合
-  useEffect(() => {
-    const el = ref.current;
-    if (el && el.complete && el.naturalWidth === 0) setGone(true);
-  }, []);
-  if (gone) return null;
-  return <img {...props} ref={ref} onError={() => setGone(true)} />;
+  if (!existsSync(join(process.cwd(), 'public', String(props.src)))) return null;
+  return <img {...props} />;
 }

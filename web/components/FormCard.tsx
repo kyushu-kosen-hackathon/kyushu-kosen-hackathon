@@ -9,8 +9,8 @@ export default function FormCard({ children, thanks }: { children: React.ReactNo
     if (sent) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [sent]);
   return (
-    <div className={sent ? 'form-card is-sent' : 'form-card'} id="card" ref={ref}>
-      <form id="contact-form" noValidate onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+    <div className={sent ? 'form-card is-sent' : 'form-card'} ref={ref}>
+      <form noValidate onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
         {children}
       </form>
       <div className="thanks" role="status">{thanks}</div>

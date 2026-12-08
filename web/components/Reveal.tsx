@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 export default function Reveal() {
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('reveal-ready'); // layout.tsx の3秒の保険を止める
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const io = new IntersectionObserver((entries) => {

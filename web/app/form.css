@@ -15,7 +15,8 @@ body{background:var(--sky)}
 .form-card{max-width:820px;margin:0 auto;background:var(--white);border:var(--line);box-shadow:var(--shadow);padding:clamp(28px,5vw,56px)}
 fieldset{border:0;margin:0 0 36px;padding:0}
 legend,.field>label{display:block;font-weight:900;font-size:1.05rem;margin-bottom:12px;padding:0}
-.req{display:inline-block;margin-left:8px;padding:0 8px;background:var(--yellow);border:2px solid var(--ink);font-size:.75rem;line-height:1.6;font-weight:900;vertical-align:2px}
+.req,.opt{display:inline-block;margin-left:8px;padding:0 8px;background:var(--yellow);border:2px solid var(--ink);font-size:.75rem;line-height:1.6;font-weight:900;vertical-align:2px}
+.opt{background:var(--sky)}
 
 .kinds{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .kind{position:relative}
@@ -28,10 +29,10 @@ legend,.field>label{display:block;font-weight:900;font-size:1.05rem;margin-botto
 .kind input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
 
 .field{margin-bottom:28px}
-.field input,.field textarea{display:block;width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--sky);border:var(--line);padding:14px 16px;border-radius:0;transition:background .15s,box-shadow .15s}
+.field input,.field textarea,.field select{display:block;width:100%;font:inherit;font-size:1rem;color:var(--ink);background-color:var(--sky);border:var(--line);padding:14px 16px;border-radius:0;transition:background .15s,box-shadow .15s}
 .field textarea{min-height:200px;resize:vertical;line-height:1.7}
 .field input::placeholder,.field textarea::placeholder{color:#6B7194}
-.field input:focus,.field textarea:focus{outline:none;background:var(--white);box-shadow:var(--shadow-sm)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;background-color:var(--white);box-shadow:var(--shadow-sm)}
 
 .agree{margin:8px 0 32px;font-size:.95rem}
 .submit{text-align:center}
@@ -42,10 +43,8 @@ legend,.field>label{display:block;font-weight:900;font-size:1.05rem;margin-botto
 
 /* 申込フォーム用 */
 .row{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
-.opt{display:inline-block;margin-left:8px;padding:0 8px;background:var(--sky);border:2px solid var(--ink);font-size:.75rem;line-height:1.6;font-weight:900;vertical-align:2px}
 .hint{margin:-4px 0 12px;font-size:.9rem;color:#4A5180}
-.field select{display:block;width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23141A3C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/20px;border:var(--line);border-radius:0;padding:14px 46px 14px 16px;appearance:none;cursor:pointer}
-.field select:focus{outline:none;background-color:var(--white);box-shadow:var(--shadow-sm)}
+.field select{background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23141A3C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/20px;padding-right:46px;appearance:none;cursor:pointer}
 .kinds.three{grid-template-columns:repeat(3,1fr)}
 .kind input[type=checkbox]+span::before{border-radius:4px}
 .kind input[type=checkbox]:checked+span::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%23FFE03A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/14px;box-shadow:none}

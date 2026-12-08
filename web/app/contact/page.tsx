@@ -33,10 +33,9 @@ export default function Contact() {
               <fieldset>
                 <legend>お問い合わせの種類<span className="req">必須</span></legend>
                 <div className="kinds">
-                  <label className="kind"><input type="radio" name="kind" value="協賛について" defaultChecked /><span>協賛について</span></label>
-                  <label className="kind"><input type="radio" name="kind" value="メンターとしての参加" /><span>メンターとしての参加</span></label>
-                  <label className="kind"><input type="radio" name="kind" value="取材・メディア" /><span>取材・メディア</span></label>
-                  <label className="kind"><input type="radio" name="kind" value="その他" /><span>その他</span></label>
+                  {['協賛について', 'メンターとしての参加', '取材・メディア', 'その他'].map((k, i) => (
+                    <label className="kind" key={k}><input type="radio" name="kind" value={k} defaultChecked={i === 0} /><span>{k}</span></label>
+                  ))}
                 </div>
               </fieldset>
 

@@ -9,6 +9,10 @@ export const metadata: Metadata = {
   description: '第4回 九州高専ハッカソン（2027年3月10日〜11日・福岡市）の参加申し込みフォームです。',
 };
 
+const experiences = [
+  ['はじめて', 'ほとんどはじめて'], ['授業で少し', '授業で少しやった'],
+  ['自分で作った', '自分で何か作ったことがある'], ['ハッカソン経験', 'ハッカソンに出たことがある'],
+];
 const interests = [
   ['アプリ', 'スマホアプリ'], ['Web', 'Webサイト'], ['ゲーム', 'ゲーム'],
   ['AI', 'AI'], ['IoT', 'IoT・電子工作'], ['デザイン', 'デザイン'],
@@ -79,10 +83,9 @@ export default function Entry() {
               <fieldset>
                 <legend>プログラミングの経験<span className="req">必須</span></legend>
                 <div className="kinds">
-                  <label className="kind"><input type="radio" name="exp" value="はじめて" defaultChecked /><span>ほとんどはじめて</span></label>
-                  <label className="kind"><input type="radio" name="exp" value="授業で少し" /><span>授業で少しやった</span></label>
-                  <label className="kind"><input type="radio" name="exp" value="自分で作った" /><span>自分で何か作ったことがある</span></label>
-                  <label className="kind"><input type="radio" name="exp" value="ハッカソン経験" /><span>ハッカソンに出たことがある</span></label>
+                  {experiences.map(([value, label], i) => (
+                    <label className="kind" key={value}><input type="radio" name="exp" value={value} defaultChecked={i === 0} /><span>{label}</span></label>
+                  ))}
                 </div>
               </fieldset>
 
