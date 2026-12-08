@@ -70,6 +70,24 @@ HTMLだけで動くので、ビルドやインストールは要りません。*
 - 横1600px程度、1枚500KB以下に縮めておくと、表示が速くなります
 - 参加者が写っている写真は、**Web掲載に同意をもらっている人のものだけ**を使ってください
 
+## Next.js版（`web` フォルダ・試作中）
+
+`site` と見た目・構成がまったく同じものを、Next.jsで作り直したものです。見比べられるように、`site` はそのまま残しています。
+
+| ファイル | 内容 |
+|---|---|
+| `app/page.tsx` | トップページ |
+| `app/entry/page.tsx` / `app/contact/page.tsx` | 参加申し込み / お問い合わせ（送信機能は未実装なのは同じ） |
+| `app/common.css` | 色・ヘッダー・フッターなど全ページ共通のCSS（**ここ1か所を直せば全ページに反映**） |
+| `app/top.css` / `app/form.css` | トップページ用 / フォーム2ページ用のCSS |
+| `components/` | ヘッダー・フッターなどの部品 |
+| `public/images/` | 写真とイラスト（`site/images` と同じものを置く） |
+
+- 手元で見る：`web` フォルダで `npm install`（初回だけ）→ `npm run dev` → http://localhost:3000
+- URLは `entry.html` → `/entry`、`contact.html` → `/contact` に変わります
+- スクロールでふわっと出る要素は、`page.tsx` の要素に `className="reveal"` と遅れ `style={d(1)}` を直接書いています。見出しなどを足すときは、同じように付けてください
+- Vercelで公開するときは、Framework Preset を「Next.js」、Root Directory を `web` にします
+
 ## 注意
 
 Vercelの無料プラン（Hobby）は、非商用の個人利用に限られています。運営の共通アカウントで作るのがおすすめです。

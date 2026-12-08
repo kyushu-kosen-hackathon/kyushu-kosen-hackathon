@@ -1,0 +1,50 @@
+/* 全ページ共通：色・文字・ヘッダー・フッター */
+:root{
+  --blue:#2443F2;
+  --blue-deep:#1A2FB8;
+  --yellow:#FFE03A;
+  --ink:#141A3C;
+  --white:#FFFFFF;
+  --sky:#EAF0FF;
+  --pop:"Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
+  --sans:"Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --measure:36em;
+  --line:3px solid var(--ink);
+  --shadow:6px 6px 0 var(--ink);
+  --shadow-sm:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--white);font-family:var(--sans);font-weight:500;line-height:1.85;font-size:1.125rem;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+h1,h2,h3{font-family:var(--pop);font-weight:400}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.wrap.wide{max-width:1440px;padding-inline:clamp(24px,4vw,64px)}
+.ph{display:inline-block}
+/* 日本語の改行：文節の切れ目で折り返し（Chrome/Edge）、最後の行に1〜2文字だけ残るのを防ぐ */
+p,li,dd,span,b,label{word-break:auto-phrase;text-wrap:pretty}
+h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
+
+/* ===== header ===== */
+.top{position:fixed;inset:0 0 auto;z-index:10;background:var(--blue);border-bottom:var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-top:14px;padding-bottom:14px}
+.logo{font-family:var(--pop);color:var(--white);text-decoration:none;font-size:1.2rem}
+.top nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.top nav a{flex:none;color:var(--white);text-decoration:none;font-weight:700;font-size:1rem;padding:6px 14px;border-radius:999px;transition:background .15s,color .15s}
+.top nav a:hover{background:var(--white);color:var(--blue)}
+
+/* ===== footer ===== */
+footer{background:var(--ink);color:var(--white);padding:48px 0 60px;font-size:1rem}
+footer .logo{display:block;margin-bottom:14px}
+footer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin:0}
+footer dt{font-weight:900}
+footer dd{margin:0}
+
+/* ===== スマホ ===== */
+@media (max-width:600px){
+  body{font-size:1.0625rem}
+  .wrap,.wrap.wide{padding-inline:16px}
+  .top .wrap{padding-top:10px;padding-bottom:10px;gap:4px 16px}
+  .top nav{margin:0 -16px;padding:0 10px;width:calc(100% + 32px)}
+  .top nav a{font-size:.9rem;padding:4px 10px}
+}
