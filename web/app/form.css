@@ -60,6 +60,13 @@ legend,.field>label{display:block;font-weight:900;font-size:1.05rem;margin-botto
 .form-card.is-sent form{display:none}
 .form-card.is-sent .thanks{display:block}
 
+/* 送信中・エラーの表示 */
+form[aria-busy=true] .btn{opacity:.6;pointer-events:none}
+.form-msg{margin:20px 0 0;text-align:center;font-weight:700}
+.form-msg.is-error{padding:12px 16px;background:#FFE5E5;border:var(--line)}
+/* いたずら対策の見えない欄（画面の外に出す。display:none だと機械に見抜かれやすい） */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
 @media (max-width:760px){
   .kinds.three{grid-template-columns:1fr 1fr}
 }

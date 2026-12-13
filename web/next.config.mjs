@@ -1,2 +1,2 @@
-// 静的サイトとして out/ に書き出す（サーバー不要）
-export default { output: 'export' };
+// フォームの受付（app/api）があるので、静的書き出し（output: 'export'）はしない。Vercel では Next.js として動かす
+export default {};

@@ -39,7 +39,7 @@ export default function Entry() {
 
         <section className="form-sec">
           <div className="wrap">
-            <FormCard thanks={<>
+            <FormCard type="entry" thanks={<>
               <h2>申し込みを受け付けました</h2>
               <p>申し込みありがとうございます！<br />チームは1月に、入力したメールアドレスにお知らせします。</p>
               <a className="btn" href="/">トップページに戻る</a>
@@ -47,28 +47,28 @@ export default function Entry() {
               <div className="row">
                 <div className="field">
                   <label htmlFor="name">お名前<span className="req">必須</span></label>
-                  <input id="name" name="name" type="text" autoComplete="name" placeholder="例）高専 太郎" />
+                  <input id="name" name="name" type="text" autoComplete="name" placeholder="例）高専 太郎" required />
                 </div>
                 <div className="field">
                   <label htmlFor="kana">ふりがな<span className="req">必須</span></label>
-                  <input id="kana" name="kana" type="text" placeholder="例）こうせん たろう" />
+                  <input id="kana" name="kana" type="text" placeholder="例）こうせん たろう" required />
                 </div>
               </div>
 
               <div className="row">
                 <div className="field">
                   <label htmlFor="school">学校名<span className="req">必須</span></label>
-                  <input id="school" name="school" type="text" placeholder="例）佐世保工業高等専門学校" />
+                  <input id="school" name="school" type="text" placeholder="例）佐世保工業高等専門学校" required />
                 </div>
                 <div className="field">
                   <label htmlFor="dept">学科・コース<span className="req">必須</span></label>
-                  <input id="dept" name="dept" type="text" placeholder="例）電子制御工学科" />
+                  <input id="dept" name="dept" type="text" placeholder="例）電子制御工学科" required />
                 </div>
               </div>
 
               <div className="field">
                 <label htmlFor="grade">学年<span className="req">必須</span></label>
-                <select id="grade" name="grade" defaultValue="">
+                <select id="grade" name="grade" defaultValue="" required>
                   <option value="" disabled>選んでください</option>
                   {['1年', '2年', '3年', '4年', '5年', '専攻科1年', '専攻科2年'].map((g) => <option key={g}>{g}</option>)}
                 </select>
@@ -77,7 +77,7 @@ export default function Entry() {
               <div className="field">
                 <label htmlFor="email">メールアドレス<span className="req">必須</span></label>
                 <p className="hint">チーム発表などの連絡に使います。学校のアドレスでも大丈夫です。</p>
-                <input id="email" name="email" type="email" autoComplete="email" inputMode="email" placeholder="例）taro@example.com" />
+                <input id="email" name="email" type="email" autoComplete="email" inputMode="email" placeholder="例）taro@example.com" required />
               </div>
 
               <fieldset>
@@ -109,7 +109,7 @@ export default function Entry() {
                 <input id="allergy" name="allergy" type="text" placeholder="例）えびアレルギーがあります" />
               </div>
 
-              <label className="consent"><input type="checkbox" name="consent" /><span>参加することについて、保護者の同意をもらっています<span className="req">必須</span></span></label>
+              <label className="consent"><input type="checkbox" name="consent" required /><span>参加することについて、保護者の同意をもらっています<span className="req">必須</span></span></label>
 
               <div className="submit">
                 <button className="btn" type="submit">申し込む</button>

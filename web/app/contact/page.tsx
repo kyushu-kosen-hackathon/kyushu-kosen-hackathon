@@ -25,7 +25,7 @@ export default function Contact() {
 
         <section className="form-sec">
           <div className="wrap">
-            <FormCard thanks={<>
+            <FormCard type="contact" thanks={<>
               <h2>送信しました</h2>
               <p>お問い合わせありがとうございます。<br />運営から3営業日以内にメールでご連絡します。</p>
               <a className="btn" href="/">トップページに戻る</a>
@@ -41,22 +41,22 @@ export default function Contact() {
 
               <div className="field">
                 <label htmlFor="name">お名前<span className="req">必須</span></label>
-                <input id="name" name="name" type="text" autoComplete="name" placeholder="例）高専 太郎" />
+                <input id="name" name="name" type="text" autoComplete="name" placeholder="例）高専 太郎" required />
               </div>
 
               <div className="field">
                 <label htmlFor="org">会社名・団体名<span className="req">必須</span></label>
-                <input id="org" name="org" type="text" autoComplete="organization" placeholder="例）株式会社〇〇 人事部" />
+                <input id="org" name="org" type="text" autoComplete="organization" placeholder="例）株式会社〇〇 人事部" required />
               </div>
 
               <div className="field">
                 <label htmlFor="email">メールアドレス<span className="req">必須</span></label>
-                <input id="email" name="email" type="email" autoComplete="email" inputMode="email" placeholder="例）taro@example.com" />
+                <input id="email" name="email" type="email" autoComplete="email" inputMode="email" placeholder="例）taro@example.com" required />
               </div>
 
               <div className="field">
                 <label htmlFor="message">お問い合わせ内容<span className="req">必須</span></label>
-                <textarea id="message" name="message" placeholder="例）協賛プランの資料をいただきたいです。" />
+                <textarea id="message" name="message" placeholder="例）協賛プランの資料をいただきたいです。" required />
               </div>
 
               <p className="agree">いただいた情報は、お問い合わせへの回答のためだけに使います。</p>
