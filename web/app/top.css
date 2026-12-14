@@ -14,8 +14,9 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .hero{position:relative;background:var(--blue);color:var(--white);overflow:hidden;padding-top:128px}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 2px,transparent 2.5px);background-size:28px 28px;pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,4vw,64px);align-items:center;padding-bottom:120px}
-.badge{display:inline-grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--yellow);color:var(--ink);font-family:var(--pop);font-size:1.75rem;line-height:1;border:var(--line);transform:rotate(-12deg);margin-bottom:12px}
-.hero h1 .ph{white-space:nowrap}
+/* 大きさはタイトルの文字に合わせて変わる */
+.badge{display:grid;place-items:center;width:4em;height:4em;border-radius:50%;background:var(--yellow);color:var(--ink);font-family:var(--pop);font-size:max(.27em,1.1rem);line-height:1;letter-spacing:0;text-shadow:none;border:var(--line);transform:rotate(6deg);position:absolute;bottom:.1em;left:calc(100% + 1em)}
+.hero h1 .ph{position:relative;white-space:nowrap}
 .hero h1{margin:0;font-size:clamp(3.2rem,7.2vw,7.2rem);line-height:1.08;letter-spacing:.01em;text-shadow:5px 5px 0 var(--ink)}
 .tagline{font-family:var(--pop);font-size:clamp(1.4rem,2.8vw,2.1rem);margin:24px 0 12px;color:var(--yellow)}
 .lead{max-width:30em;margin:0 0 32px;font-size:1.15rem}
@@ -24,7 +25,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .hero .photo{transform:rotate(3deg)}
 
 /* 黄色の斜め帯 */
-.band{position:relative;z-index:2;background:var(--yellow);color:var(--ink);border-block:var(--line);transform:rotate(-2.5deg);margin:-56px -40px 36px;padding:14px 0;overflow:hidden;white-space:nowrap}
+.band{position:relative;z-index:2;background:var(--yellow);color:var(--ink);border-block:var(--line);transform:rotate(-1.25deg);margin:-63px -40px 83px;padding:14px 0;overflow:hidden;white-space:nowrap}
 .band-track{display:flex;width:max-content;font-family:var(--pop);font-size:clamp(1.25rem,2.5vw,1.8rem);animation:slide 56s linear infinite}
 /* 2つの塊はまったく同じ幅にする（右の余白＝間隔）。1つ分ずらすと継ぎ目なくつながる */
 .band-group{display:flex;flex:none;gap:40px;padding-right:40px}
@@ -126,7 +127,7 @@ a.btn-contact:hover .btn-arrow{transform:translateX(4px)}
 
 /* ===== タブレット以下 ===== */
 @media (max-width:860px){
-  .hero-grid{grid-template-columns:1fr;padding-bottom:90px}
+  .hero-grid{grid-template-columns:1fr;padding-bottom:102px}
   .hero .photo{max-width:640px}
   .two,.two.about{grid-template-columns:1fr;gap:40px}
   .cards{grid-template-columns:1fr;gap:20px}
@@ -166,14 +167,13 @@ a.btn-contact:hover .btn-arrow{transform:translateX(4px)}
 .js .reveal-pop{scale:.85}
 .js .reveal-pop.is-in{scale:1;transition-property:opacity,translate,scale;transition-timing-function:ease,cubic-bezier(.2,.8,.2,1),cubic-bezier(.34,1.56,.64,1)}
 /* 最初の表示：上から順にふわっと出る */
-.js .hero-grid > div > *{animation:hero-in .8s cubic-bezier(.2,.8,.2,1) both}
-.js .hero-grid > div > :nth-child(2){animation-delay:.08s}
-.js .hero-grid > div > :nth-child(3){animation-delay:.16s}
-.js .hero-grid > div > :nth-child(4){animation-delay:.24s}
-.js .hero-grid > div > :nth-child(5){animation-delay:.32s}
-.js .hero-grid > div > :nth-child(6){animation-delay:.4s}
+.js .hero-grid > :first-child > *{animation:hero-in .8s cubic-bezier(.2,.8,.2,1) both}
+.js .hero-grid > :first-child > :nth-child(2){animation-delay:.08s}
+.js .hero-grid > :first-child > :nth-child(3){animation-delay:.16s}
+.js .hero-grid > :first-child > :nth-child(4){animation-delay:.24s}
+.js .hero-grid > :first-child > :nth-child(5){animation-delay:.32s}
 .js .hero .photo{animation:hero-photo .9s .2s cubic-bezier(.34,1.56,.64,1) both}
-.js .badge{animation:badge-in .7s .1s cubic-bezier(.34,1.56,.64,1) both,badge-wiggle 4s 1.2s ease-in-out infinite}
+.js .badge{animation:badge-in .7s .4s cubic-bezier(.34,1.56,.64,1) both,badge-wiggle 4s 1.3s ease-in-out infinite}
 @keyframes hero-in{from{opacity:0;translate:0 24px}}
 @keyframes hero-photo{from{opacity:0;scale:.8;rotate:-6deg}}
 @keyframes badge-in{from{opacity:0;scale:0}}
@@ -184,5 +184,5 @@ a.btn-contact:hover .btn-arrow{transform:translateX(4px)}
 .card:hover,.steps li:hover,.num:hover{rotate:-1deg}
 @media (prefers-reduced-motion:reduce){
   .js .reveal,.js .reveal-pop{opacity:1;translate:none;scale:none;transition:none}
-  .js .hero-grid > div > *,.js .hero .photo,.js .badge,.btn-entry,.btn-entry::after{animation:none}
+  .js .hero-grid > :first-child > *,.js .hero .photo,.js .badge,.btn-entry,.btn-entry::after{animation:none}
 }

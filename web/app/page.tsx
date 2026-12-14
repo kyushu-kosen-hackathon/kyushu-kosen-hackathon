@@ -27,8 +27,7 @@ export default function Home() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap wide hero-grid">
             <div>
-              <span className="badge" aria-hidden="true">第4回</span>
-              <h1 id="hero-title"><span className="ph">九州高専</span><br /><span className="ph">ハッカソン</span></h1>
+              <h1 id="hero-title"><span className="ph">九州高専<span className="badge" aria-hidden="true">第4回</span></span><br /><span className="ph">ハッカソン</span></h1>
               <p className="tagline">はじめてでも、つくれる。</p>
               <p className="lead">プログラミングもチーム開発も、はじめてで大丈夫。九州の高専生が学校や学年をこえてチームを組み、1か月の準備と1泊2日の開発合宿で、自分たちのアプリを作り上げます。</p>
               <div className="when">
