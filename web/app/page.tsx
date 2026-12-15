@@ -36,7 +36,7 @@ export default function Home() {
                 <span className="chip">中小企業大学校 九州校（福岡市）</span>
               </div>
               <div className="entry">
-                {/* 申込フォーム（/entry）は今は見た目だけ。受付が始まったら entry-sticker と entry-note を消す */}
+                {/* 受付が始まったら entry-sticker と entry-note を消す（/entry のフォームは送信まで動く） */}
                 <a className="btn btn-entry" href="/entry"><span className="entry-label">参加を申し込む</span><span className="entry-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24">{arrow}</svg></span><span className="entry-sticker">12月<br />受付開始</span></a>
                 <span className="entry-note">受付は12月中に開始予定です</span>
               </div>
