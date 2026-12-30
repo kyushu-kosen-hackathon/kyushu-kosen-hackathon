@@ -42,7 +42,8 @@ export function validate(type: string, fd: FormData) {
     // 複数選べる欄（やってみたいこと）は「、」でつなぐ
     const value = fd.getAll(f.name).map((v) => (typeof v === 'string' ? v.trim() : '')).filter(Boolean).join('、');
     if (f.required && !value) return { error: `「${f.label}」を入力してください。` };
-    if (value.length > (f.max ?? 200)) return { error: `「${f.label}」が長すぎます。${f.max ?? 200}文字以内にしてください。` };
+    const max = f.max ?? 200;
+    if (value.length > max) return { error: `「${f.label}」が長すぎます。${max}文字以内にしてください。` };
     if (f.email && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return { error: 'メールアドレスの形式を確認してください。' };
     rows.push([f.label, f.name === 'consent' ? '同意済み' : value]);
   }
